@@ -1,0 +1,129 @@
+# =========================
+# OS
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Visual Studio
+# =========================
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# =========================
+# Build Results
+# =========================
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# =========================
+# .NET
+# =========================
+*.dbmdl
+*.cache
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+publish/
+artifacts/
+
+# EF Core
+Migrations/*.Designer.cs
+
+# User secrets
+secrets.json
+
+# =========================
+# NuGet
+# =========================
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+
+# =========================
+# ASP.NET Core
+# =========================
+appsettings.Development.json
+appsettings.Local.json
+
+# =========================
+# React / Node
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Package managers
+.pnpm-store/
+.npm/
+.yarn/
+
+# React Build
+build/
+dist/
+coverage/
+
+# Vite
+vite.svg
+
+# =========================
+# Environment files
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Testing
+# =========================
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# =========================
+# IDEs
+# =========================
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# =========================
+# Temporary files
+# =========================
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# =========================
+# Generated logs
+# =========================
+*.log
+
+# =========================
+# Frontend artifacts
+# =========================
+frontend/**/node_modules/
+frontend/**/dist/
+frontend/**/build/
+
+# =========================
+# Backend artifacts
+# =========================
+backend/**/bin/
+backend/**/obj/
