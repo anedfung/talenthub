@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using talenthub.Configuration;
 using talenthub.Models;
 using talenthub.Repositories;
 using talenthub.Services;
@@ -12,8 +13,9 @@ builder.Services.AddDbContext<TalenthubContext>(options =>
 		builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+builder.Services.AddScoped(typeof(IService<,,>), typeof(Service<,,>));
 
-builder.Services.AddScoped<ICourseService, CourseService>();
+builder.Services.AddMappers();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -33,3 +35,7 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+public partial class Program
+{
+}
