@@ -6,6 +6,24 @@ using talenthub.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var allowedOrigins =
+	builder.Configuration
+		.GetSection("Cors:AllowedOrigins")
+		.Get<string[]>() ?? [];
+
+builder.Services.AddCors(options =>
+{
+	options.AddPolicy(
+		"FrontendPolicy",
+		policy =>
+		{
+			policy
+				.WithOrigins(allowedOrigins)
+				.AllowAnyHeader()
+				.AllowAnyMethod();
+		});
+});
+
 builder.Services.AddControllers();
 
 builder.Services.AddDbContext<TalenthubContext>(options =>
@@ -29,6 +47,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseCors("FrontendPolicy");
 
 app.UseAuthorization();
 
