@@ -1,7 +1,5 @@
-import { CoursesPage } from "./features/courses/pages/CoursesPage";
+import { AppRouter } from "./app/router/AppRouter";
 
 export default function App() {
-  return (
-    <CoursesPage />
-  );
+  return <AppRouter />;
 }

@@ -17,40 +17,51 @@ export function useCrud<TDto, TSaveDto>(
     queryFn: async () => {
       const response = await api.getAll();
 
-      console.log("response", response);
-
       return response.data;
     }
   });
 
   const createMutation = useMutation({
-    mutationFn: (data: TSaveDto) => api.create(data),
-    onSuccess: () =>
-      queryClient.invalidateQueries({
+    mutationFn: async (data: TSaveDto) => {
+      const response = await api.create(data);
+
+      return response.data;
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
         queryKey: [queryKey]
-      })
+      });
+    }
   });
 
   const updateMutation = useMutation({
-    mutationFn: ({
+    mutationFn: async ({
       id,
       data
     }: {
       id: number;
       data: TSaveDto;
-    }) => api.update(id, data),
-    onSuccess: () =>
-      queryClient.invalidateQueries({
+    }) => {
+      const response = await api.update(id, data);
+
+      return response.data;
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
         queryKey: [queryKey]
-      })
+      });
+    }
   });
 
   const deleteMutation = useMutation({
-    mutationFn: (id: number) => api.delete(id),
-    onSuccess: () =>
-      queryClient.invalidateQueries({
+    mutationFn: async (id: number) => {
+      await api.delete(id);
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
         queryKey: [queryKey]
-      })
+      });
+    }
   });
 
   return {
