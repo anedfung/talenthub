@@ -18,7 +18,7 @@ export function SidebarMenu() {
               icon={AppIcon.Departments}
             />
           ),
-          command: () => navigate("/departments")
+          command: () => navigate("/orgDepartments")
         },
         {
           label: "Jobs",
@@ -27,7 +27,7 @@ export function SidebarMenu() {
               icon={AppIcon.Jobs}
             />
           ),
-          command: () => navigate("/jobs")
+          command: () => navigate("/orgJobs")
         },
         {
           label: "Employees",
@@ -36,7 +36,7 @@ export function SidebarMenu() {
               icon={AppIcon.Employees}
             />
           ),
-          command: () => navigate("/employees")
+          command: () => navigate("/orgEmployees")
         }
       ]
     },

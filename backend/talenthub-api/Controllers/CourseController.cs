@@ -7,11 +7,11 @@ namespace talenthub.Controllers;
 
 [Route("api/courses")]
 public class CourseController
-	: GenericCrudController<Course, CourseDto, CourseSaveDto>
+    : GenericCrudController<Course, CourseDto, CourseSaveDto>
 {
-	public CourseController(
-		IService<Course, CourseDto, CourseSaveDto> service)
-		: base(service)
-	{
-	}
+    public CourseController(
+        IService<Course, CourseDto, CourseSaveDto> service)
+        : base(service)
+    {
+    }
 }

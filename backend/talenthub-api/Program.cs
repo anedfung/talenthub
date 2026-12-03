@@ -7,28 +7,28 @@ using talenthub.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 var allowedOrigins =
-	builder.Configuration
-		.GetSection("Cors:AllowedOrigins")
-		.Get<string[]>() ?? [];
+    builder.Configuration
+        .GetSection("Cors:AllowedOrigins")
+        .Get<string[]>() ?? [];
 
 builder.Services.AddCors(options =>
 {
-	options.AddPolicy(
-		"FrontendPolicy",
-		policy =>
-		{
-			policy
-				.WithOrigins(allowedOrigins)
-				.AllowAnyHeader()
-				.AllowAnyMethod();
-		});
+    options.AddPolicy(
+        "FrontendPolicy",
+        policy =>
+        {
+            policy
+                .WithOrigins(allowedOrigins)
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+        });
 });
 
 builder.Services.AddControllers();
 
 builder.Services.AddDbContext<TalenthubContext>(options =>
-	options.UseSqlServer(
-		builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 builder.Services.AddScoped(typeof(IService<,,>), typeof(Service<,,>));
@@ -42,8 +42,8 @@ var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
-	app.UseSwagger();
-	app.UseSwaggerUI();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
